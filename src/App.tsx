@@ -487,51 +487,51 @@ function WorkMock({ variant }: { variant: string }) {
   );
 }
 
-// function Works() {
-//   return (
-//     <section id="produk" style={{ paddingTop: 40 }}>
-//       <div className="wrap">
-//         <div className="sec-head">
-//           <Reveal>
-//             <h2>Produk SaaS buatan kami</h2>
-//           </Reveal>
-//           <Reveal delay={0.1}>
-//             <a href="#kontak" className="link-arrow">
-//               Bangun produk Anda bersama kami <Arrow />
-//             </a>
-//           </Reveal>
-//         </div>
-//         <div className="works">
-//           {WORKS.map((w, i) => (
-//             <Reveal key={w.title} delay={i * 0.1}>
-//               <article className="work">
-//                 <div className={`work-visual ${w.variant}`}>
-//                   <span className={`status ${w.status}`}>
-//                     <i />
-//                     {w.statusLabel}
-//                   </span>
-//                   <WorkMock variant={w.variant} />
-//                 </div>
-//                 <div>
-//                   <h3>
-//                     <img className="work-logo" src={w.logo} alt={w.title} />
-//                   </h3>
-//                   <div className="work-meta">
-//                     {w.tags.map((t) => (
-//                       <span className="tag" key={t}>
-//                         {t}
-//                       </span>
-//                     ))}
-//                   </div>
-//                 </div>
-//               </article>
-//             </Reveal>
-//           ))}
-//         </div>
-//       </div>
-//     </section>
-//   );
-// }
+function Works() {
+  return (
+    <section id="produk" style={{ paddingTop: 40 }}>
+      <div className="wrap">
+        <div className="sec-head">
+          <Reveal>
+            <h2>Produk SaaS buatan kami</h2>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <a href="#kontak" className="link-arrow">
+              Bangun produk Anda bersama kami <Arrow />
+            </a>
+          </Reveal>
+        </div>
+        <div className="works">
+          {WORKS.map((w, i) => (
+            <Reveal key={w.title} delay={i * 0.1}>
+              <article className="work">
+                <div className={`work-visual ${w.variant}`}>
+                  <span className={`status ${w.status}`}>
+                    <i />
+                    {w.statusLabel}
+                  </span>
+                  <WorkMock variant={w.variant} />
+                </div>
+                <div>
+                  <h3>
+                    <img className="work-logo" src={w.logo} alt={w.title} />
+                  </h3>
+                  <div className="work-meta">
+                    {w.tags.map((t) => (
+                      <span className="tag" key={t}>
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
 function Services() {
   return (
@@ -589,52 +589,52 @@ function Process() {
   );
 }
 
-// function Pricing() {
-//   return (
-//     <section id="harga" style={{ paddingTop: 20 }}>
-//       <div className="wrap">
-//         <div className="sec-head center">
-//           <Reveal>
-//             <h2>Pilih paket yang tepat untuk Anda.</h2>
-//           </Reveal>
-//         </div>
-//         <div className="pricing">
-//           {PLANS.map((p, i) => (
-//             <Reveal key={p.name} delay={i * 0.1}>
-//               <div className={`plan ${p.featured ? "featured" : ""}`}>
-//                 <div>
-//                   <h3>{p.name}</h3>
-//                   <p className="tagline">{p.tagline}</p>
-//                 </div>
-//                 <div className="price">
-//                   {p.price}
-//                   {p.unit && <small>{p.unit}</small>}
-//                 </div>
-//                 <ul>
-//                   {p.features.map((f) => (
-//                     <li key={f}>
-//                       <Check />
-//                       {f}
-//                     </li>
-//                   ))}
-//                 </ul>
-//                 <a
-//                   href="#kontak"
-//                   className={`btn ${p.featured ? "btn-light" : "btn-ghost"}`}
-//                 >
-//                   Pilih paket
-//                 </a>
-//               </div>
-//             </Reveal>
-//           ))}
-//         </div>
-//         <p className="price-note">
-//           Harga bersifat contoh dan final setelah sesi discovery gratis.
-//         </p>
-//       </div>
-//     </section>
-//   );
-// }
+function Pricing() {
+  return (
+    <section id="harga" style={{ paddingTop: 20 }}>
+      <div className="wrap">
+        <div className="sec-head center">
+          <Reveal>
+            <h2>Pilih paket yang tepat untuk Anda.</h2>
+          </Reveal>
+        </div>
+        <div className="pricing">
+          {PLANS.map((p, i) => (
+            <Reveal key={p.name} delay={i * 0.1}>
+              <div className={`plan ${p.featured ? "featured" : ""}`}>
+                <div>
+                  <h3>{p.name}</h3>
+                  <p className="tagline">{p.tagline}</p>
+                </div>
+                <div className="price">
+                  {p.price}
+                  {p.unit && <small>{p.unit}</small>}
+                </div>
+                <ul>
+                  {p.features.map((f) => (
+                    <li key={f}>
+                      <Check />
+                      {f}
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  href="#kontak"
+                  className={`btn ${p.featured ? "btn-light" : "btn-ghost"}`}
+                >
+                  Pilih paket
+                </a>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+        <p className="price-note">
+          Harga bersifat contoh dan final setelah sesi discovery gratis.
+        </p>
+      </div>
+    </section>
+  );
+}
 
 function Faq() {
   const [open, setOpen] = useState<number | null>(0);
@@ -746,6 +746,10 @@ function Footer() {
 
 /* ---------------- App ---------------- */
 
+// Ubah ke true untuk menampilkan section yang disembunyikan.
+const SHOW_WORKS: boolean = false;
+const SHOW_PRICING: boolean = false;
+
 export default function App() {
   useReveal();
   return (
@@ -755,10 +759,10 @@ export default function App() {
         <Hero />
         <Marquee />
         <Culture />
-        {/* <Works /> */}
+        {SHOW_WORKS && <Works />}
         <Services />
         <Process />
-        {/* <Pricing /> */}
+        {SHOW_PRICING && <Pricing />}
         <Faq />
         <Cta />
       </main>
