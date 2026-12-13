@@ -2,12 +2,44 @@ import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 
 /* ---------------- Data ---------------- */
 
+const EMAIL = "rerelabstudio@gmail.com";
+const INSTAGRAM = "https://www.instagram.com/rerelabscom/";
+
 const NAV = [
   { label: "Beranda", href: "#top" },
-  // { label: "Produk", href: "#produk" },
+  { label: "Produk", href: "#produk" },
   { label: "Layanan", href: "#layanan" },
   // { label: "Harga", href: "#harga" },
   { label: "FAQ", href: "#faq" },
+];
+
+const PRODUCTS = [
+  {
+    name: "Orenta",
+    logo: "/logo/orenta-logo.svg",
+    url: "https://orenta.rerelabs.com",
+    domain: "orenta.rerelabs.com",
+    shot: "/produk/orenta.jpg",
+    tone: "violet",
+    badge: "Coba gratis 14 hari",
+    headline: "Kelola rental kendaraan tanpa jadwal bentrok.",
+    text: "Portal booking, kalender armada, pembayaran, dan invoice WhatsApp dalam satu dashboard.",
+    points: ["Portal booking", "Kalender armada", "Pembayaran", "Invoice WhatsApp"],
+    cta: "Coba Orenta",
+  },
+  {
+    name: "Rerelabs Shop",
+    logo: "",
+    url: "https://shop.rerelabs.com",
+    domain: "shop.rerelabs.com",
+    shot: "/produk/shop.jpg",
+    tone: "orange",
+    badge: "Unduh instan",
+    headline: "Produk digital siap unduh, tinggal pakai.",
+    text: "UI kit, template, dan e-book. Cukup isi email saat bayar, tanpa daftar akun, lalu langsung unduh.",
+    points: ["UI Kit", "Template", "E-book", "Tanpa akun"],
+    cta: "Kunjungi Shop",
+  },
 ];
 
 const STACK = [
@@ -32,25 +64,6 @@ const STACK = [
   { name: "Redis", file: "redis-original-wordmark" },
   { name: "Docker", file: "docker-original-wordmark" },
   { name: "GitLab", file: "gitlab-original-wordmark" },
-];
-
-const WORKS = [
-  {
-    title: "Orenta",
-    logo: "/logo/orenta-logo.svg",
-    tags: ["SaaS", "Produk rerelabs"],
-    variant: "v1",
-    status: "live",
-    statusLabel: "Sudah live",
-  },
-  {
-    title: "Zentro",
-    logo: "/logo/zentro-logo.svg",
-    tags: ["SaaS", "Produk rerelabs"],
-    variant: "v3",
-    status: "building",
-    statusLabel: "Sedang dibangun",
-  },
 ];
 
 const SERVICES = [
@@ -163,20 +176,42 @@ const FAQS = [
   },
 ];
 
+
 const FOOTER_COLS = [
   {
-    title: "Perusahaan",
-    links: ["Tentang kami", "Karier", "Blog", "Kontak"],
+    title: "Produk",
+    links: PRODUCTS.map((p) => ({ label: p.name, href: p.url })),
   },
   {
-    title: "Layanan",
-    links: ["Product Strategy", "UI/UX Design", "Web App", "Maintenance"],
+    title: "Studio",
+    links: [
+      { label: "Layanan", href: "#layanan" },
+      { label: "Tentang kami", href: "#tentang" },
+      { label: "FAQ", href: "#faq" },
+    ],
   },
   {
-    title: "Sosial",
-    links: ["Instagram", "LinkedIn", "GitHub", "X / Twitter"],
+    title: "Kontak",
+    links: [
+      { label: EMAIL, href: `mailto:${EMAIL}` },
+      { label: "Instagram", href: INSTAGRAM },
+    ],
   },
 ];
+
+// Ikon garis untuk tiap layanan, urutannya sama dengan SERVICES.
+const SERVICE_ICONS = [
+  "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm3.5 5.5-2 5-5 2 2-5 5-2Z",
+  "M4 5h16v14H4V5Zm0 5h16M10 10v9",
+  "m8 8-4 4 4 4m8-8 4 4-4 4M14 5l-4 14",
+  "M9 7V3m6 4V3M7 7h10v4a5 5 0 0 1-10 0V7Zm5 9v5",
+  "M4 19h16M5 15l5-5 3 3 6-7m0 0h-5m5 0v5",
+];
+
+const external = (href: string) =>
+  href.startsWith("http")
+    ? { target: "_blank", rel: "noopener noreferrer" }
+    : {};
 
 /* ---------------- Helpers ---------------- */
 
@@ -255,6 +290,63 @@ const Check = () => (
   </svg>
 );
 
+const Icon = ({ d, size = 20 }: { d: string; size?: number }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.8"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d={d} />
+  </svg>
+);
+
+const MAIL_PATH = "M3 6h18v12H3V6Zm0 1 9 7 9-7";
+
+const InstagramIcon = ({ size = 20 }: { size?: number }) => (
+  <Icon
+    size={size}
+    d="M8 3h8a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5V8a5 5 0 0 1 5-5Zm4 5.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7ZM17.2 6.8h.01"
+  />
+);
+
+function Browser({
+  url,
+  src,
+  alt,
+  priority = false,
+}: {
+  url: string;
+  src: string;
+  alt: string;
+  priority?: boolean;
+}) {
+  return (
+    <div className="browser">
+      <div className="browser-bar">
+        <i />
+        <i />
+        <i />
+        <span>{url}</span>
+      </div>
+      <img
+        src={src}
+        alt={alt}
+        width={800}
+        height={515}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "auto"}
+        decoding="async"
+      />
+    </div>
+  );
+}
+
 /* ---------------- Sections ---------------- */
 
 function Nav() {
@@ -269,44 +361,46 @@ function Nav() {
   }, []);
 
   return (
-    <header className={`nav ${scrolled ? "scrolled" : ""}`}>
+    <header className={`nav ${scrolled || open ? "scrolled" : ""}`}>
       <div className="wrap nav-inner">
         <a href="#top" className="nav-logo" aria-label="rerelabs">
           <img src="/logo/rerelabs-badge-r.svg" alt="rerelabs" />
         </a>
-        <nav className={`nav-links ${open ? "open" : ""}`}>
+        <nav
+          className={`nav-links ${open ? "open" : ""}`}
+          aria-label="Menu utama"
+        >
           {NAV.map((n) => (
             <a key={n.href} href={n.href} onClick={() => setOpen(false)}>
               {n.label}
             </a>
           ))}
+          <a href="#kontak" className="nav-mobile" onClick={() => setOpen(false)}>
+            Hubungi kami
+          </a>
         </nav>
-        <a href="#kontak" className="btn btn-primary btn-sm nav-cta">
-          Hubungi kami
-        </a>
-        <button
-          type="button"
-          className="nav-toggle"
-          aria-label="Buka menu"
-          aria-expanded={open}
-          onClick={() => setOpen((o) => !o)}
-        >
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
+        <div className="nav-actions">
+          <a
+            href={INSTAGRAM}
+            className="icon-btn"
+            aria-label="Instagram rerelabs"
+            {...external(INSTAGRAM)}
           >
-            {open ? (
-              <path d="M6 6l12 12M18 6 6 18" />
-            ) : (
-              <path d="M4 8h16M4 16h16" />
-            )}
-          </svg>
-        </button>
+            <InstagramIcon />
+          </a>
+          <a href="#kontak" className="btn btn-primary btn-sm nav-cta">
+            Hubungi kami
+          </a>
+          <button
+            type="button"
+            className="icon-btn nav-toggle"
+            aria-label="Buka menu"
+            aria-expanded={open}
+            onClick={() => setOpen((o) => !o)}
+          >
+            <Icon d={open ? "M6 6l12 12M18 6 6 18" : "M4 8h16M4 16h16"} />
+          </button>
+        </div>
       </div>
     </header>
   );
@@ -315,29 +409,57 @@ function Nav() {
 function Hero() {
   return (
     <section className="hero" id="top">
-      <div className="wrap">
-        <Reveal>
-          <span className="eyebrow">👋 Hai! Kami rerelabs</span>
-        </Reveal>
-        <Reveal delay={0.08}>
-          <h1>
-            Membangun produk SaaS yang mudah dipakai &amp; tumbuh bersama bisnis
-            Anda
-          </h1>
-        </Reveal>
-        <Reveal delay={0.16}>
-          <p className="hero-sub">
-            rerelabs adalah studio yang merancang dan membangun aplikasi SaaS,
-            dari ide pertama sampai produk yang siap melayani ribuan pengguna.
-          </p>
-        </Reveal>
-        <Reveal delay={0.24} className="hero-cta">
-          <a href="#kontak" className="btn btn-primary">
-            Mulai proyek <Arrow />
-          </a>
-          <a href="#produk" className="btn btn-ghost">
-            Lihat karya
-          </a>
+      <div className="wrap hero-grid">
+        <div>
+          <Reveal>
+            <span className="eyebrow">👋 Hai! Kami rerelabs</span>
+          </Reveal>
+          <Reveal delay={0.08}>
+            <h1>
+              Membangun produk SaaS yang <mark>mudah dipakai</mark> &amp; tumbuh
+              bersama bisnis Anda
+            </h1>
+          </Reveal>
+          <Reveal delay={0.16}>
+            <p className="hero-sub">
+              rerelabs adalah studio yang merancang dan membangun aplikasi SaaS,
+              dari ide pertama sampai produk yang siap melayani ribuan pengguna.
+            </p>
+          </Reveal>
+          <Reveal delay={0.24} className="hero-cta">
+            <a href="#kontak" className="btn btn-primary">
+              Mulai proyek <Arrow />
+            </a>
+            <a href="#produk" className="btn btn-ghost">
+              Lihat produk
+            </a>
+          </Reveal>
+          <Reveal delay={0.3} className="hero-live">
+            <span>Sudah live</span>
+            {PRODUCTS.map((p) => (
+              <a key={p.url} href={p.url} {...external(p.url)}>
+                <i />
+                {p.domain}
+              </a>
+            ))}
+          </Reveal>
+        </div>
+        <Reveal delay={0.2} className="hero-visual">
+          <Browser
+            url="orenta.rerelabs.com"
+            src="/produk/orenta.jpg"
+            alt="Orenta, aplikasi manajemen rental kendaraan"
+            priority
+          />
+          <div className="phone">
+            <img
+              src="/produk/shop-mobile.jpg"
+              alt="Rerelabs Shop, toko produk digital, di layar ponsel"
+              width={400}
+              height={866}
+              decoding="async"
+            />
+          </div>
         </Reveal>
       </div>
     </section>
@@ -359,6 +481,8 @@ function Marquee() {
               title={s.name}
               width={64}
               height={64}
+              fetchPriority="low"
+              decoding="async"
             />
           ))}
         </div>
@@ -367,162 +491,52 @@ function Marquee() {
   );
 }
 
-function Culture() {
+function Products() {
   return (
-    <section>
-      <div className="wrap culture">
-        <Reveal>
-          <div className="culture-visual" aria-hidden="true">
-            <svg viewBox="0 0 400 420" preserveAspectRatio="xMidYMid slice">
-              <circle cx="320" cy="90" r="120" fill="#fff" opacity=".1" />
-              <circle cx="60" cy="380" r="140" fill="#fff" opacity=".08" />
-              <path
-                d="M140 320V210A82 82 0 0 1 222 128H250"
-                fill="none"
-                stroke="#fff"
-                strokeWidth="58"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-              <circle cx="285" cy="280" r="32" fill="#D7C3FF" />
-              <circle cx="310" cy="206" r="15" fill="#B493FF" />
-            </svg>
-          </div>
-        </Reveal>
-        <Reveal delay={0.1} className="culture-text">
-          <span className="eyebrow">Budaya kami</span>
-          <h2>
-            Di rerelabs, kami percaya produk yang hebat lahir dari masalah nyata
-            dan eksekusi yang rapi.
-          </h2>
-          <p>
-            Kami bekerja sebagai partner, bukan sekadar vendor. Setiap fitur
-            dirancang dengan tujuan jelas, dibangun dengan kode yang bersih, dan
-            diukur dampaknya bagi pengguna Anda.
-          </p>
-          <div className="stats">
-            <div className="stat">
-              <b>4–8</b>
-              <span>minggu menuju MVP</span>
-            </div>
-            <div className="stat">
-              <b>100%</b>
-              <span>kode jadi milik Anda</span>
-            </div>
-            <div className="stat">
-              <b>1:1</b>
-              <span>komunikasi langsung</span>
-            </div>
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-function WorkMock({ variant }: { variant: string }) {
-  if (variant === "v1") {
-    return (
-      <div className="mock">
-        <div className="mock-bar">
-          <i />
-          <i />
-          <i />
-        </div>
-        <div className="mock-row">
-          <div className="mock-card">
-            <i />
-            <b />
-          </div>
-          <div className="mock-card">
-            <i />
-            <b />
-          </div>
-        </div>
-        <div className="mock-chart">
-          {[40, 62, 48, 80, 66, 94, 74].map((h, i) => (
-            <i key={i} style={{ height: `${h}%` }} />
-          ))}
-        </div>
-      </div>
-    );
-  }
-  if (variant === "v2") {
-    return (
-      <div className="mock">
-        <div className="mock-bar">
-          <i />
-          <i />
-          <i />
-        </div>
-        {[0, 1, 2, 3].map((i) => (
-          <div className="mock-line" key={i}>
-            <i />
-            <b />
-            <em />
-          </div>
-        ))}
-      </div>
-    );
-  }
-  return (
-    <div className="mock">
-      <div className="mock-bar">
-        <i />
-        <i />
-        <i />
-      </div>
-      <div className="mock-card" style={{ height: 70 }}>
-        <i />
-        <b />
-      </div>
-      {[0, 1, 2].map((i) => (
-        <div className="mock-line" key={i}>
-          <i />
-          <b />
-          <em />
-        </div>
-      ))}
-    </div>
-  );
-}
-
-function Works() {
-  return (
-    <section id="produk" style={{ paddingTop: 40 }}>
+    <section id="produk">
       <div className="wrap">
         <div className="sec-head">
           <Reveal>
-            <h2>Produk SaaS buatan kami</h2>
+            <span className="eyebrow">Produk kami</span>
+            <h2>Kami juga membangun produk sendiri.</h2>
           </Reveal>
           <Reveal delay={0.1}>
-            <a href="#kontak" className="link-arrow">
-              Bangun produk Anda bersama kami <Arrow />
-            </a>
+            <p>
+              Cara kami bekerja bisa Anda lihat langsung dari produk yang kami
+              rancang, bangun, dan jalankan.
+            </p>
           </Reveal>
         </div>
-        <div className="works">
-          {WORKS.map((w, i) => (
-            <Reveal key={w.title} delay={i * 0.1}>
-              <article className="work">
-                <div className={`work-visual ${w.variant}`}>
-                  <span className={`status ${w.status}`}>
-                    <i />
-                    {w.statusLabel}
-                  </span>
-                  <WorkMock variant={w.variant} />
+        <div className="products">
+          {PRODUCTS.map((p, i) => (
+            <Reveal key={p.name} delay={i * 0.1}>
+              <article className="product">
+                <div className={`product-stage ${p.tone}`}>
+                  <span className="badge">{p.badge}</span>
+                  <Browser
+                    url={p.domain}
+                    src={p.shot}
+                    alt={`Halaman depan ${p.name}`}
+                  />
                 </div>
-                <div>
-                  <h3>
-                    <img className="work-logo" src={w.logo} alt={w.title} />
+                <div className="product-body">
+                  <h3 className="product-name">
+                    {p.logo ? <img src={p.logo} alt={p.name} /> : p.name}
                   </h3>
-                  <div className="work-meta">
-                    {w.tags.map((t) => (
-                      <span className="tag" key={t}>
-                        {t}
-                      </span>
+                  <p className="product-headline">{p.headline}</p>
+                  <p>{p.text}</p>
+                  <ul className="chips">
+                    {p.points.map((t) => (
+                      <li key={t}>{t}</li>
                     ))}
-                  </div>
+                  </ul>
+                  <a
+                    href={p.url}
+                    className="btn btn-primary"
+                    {...external(p.url)}
+                  >
+                    {p.cta} <Arrow />
+                  </a>
                 </div>
               </article>
             </Reveal>
@@ -536,23 +550,26 @@ function Works() {
 function Services() {
   return (
     <section className="services" id="layanan">
-      <div className="wrap">
-        <div className="sec-head">
-          <Reveal>
-            <h2>Layanan lengkap untuk mewujudkan visi produk Anda.</h2>
-          </Reveal>
-        </div>
-        <div>
+      <div className="wrap services-grid">
+        <Reveal className="services-head">
+          <span className="eyebrow dark">Layanan</span>
+          <h2>Layanan lengkap untuk mewujudkan visi produk Anda.</h2>
+          <a href="#kontak" className="btn btn-lime">
+            Diskusikan proyek <Arrow />
+          </a>
+        </Reveal>
+        <div className="service-list">
           {SERVICES.map((s, i) => (
-            <Reveal key={s.title} delay={i * 0.06}>
-              <div className="service">
-                <span className="num">0{i + 1}</span>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-                <span className="go">
-                  <Arrow />
+            <Reveal key={s.title} delay={i * 0.05}>
+              <article className="service">
+                <span className="service-icon">
+                  <Icon d={SERVICE_ICONS[i]} size={24} />
                 </span>
-              </div>
+                <div>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </div>
+              </article>
             </Reveal>
           ))}
         </div>
@@ -565,21 +582,57 @@ function Process() {
   return (
     <section>
       <div className="wrap">
-        <div className="sec-head center">
+        <div className="sec-head">
           <Reveal>
+            <span className="eyebrow">Proses</span>
             <h2>Cara kami bekerja</h2>
           </Reveal>
           <Reveal delay={0.1}>
             <p>Proses yang transparan dari hari pertama sampai peluncuran.</p>
           </Reveal>
         </div>
-        <div className="steps">
+        <ol className="timeline">
           {STEPS.map((s, i) => (
-            <Reveal key={s.title} delay={i * 0.08}>
-              <div className="step">
-                <div className="step-icon">{i + 1}</div>
+            <li key={s.title}>
+              <Reveal delay={i * 0.08}>
+                <span className="timeline-num">0{i + 1}</span>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+function Culture() {
+  return (
+    <section className="about" id="tentang">
+      <div className="wrap about-grid">
+        <Reveal className="statement">
+          <span className="eyebrow">Budaya kami</span>
+          <h2>
+            Di rerelabs, kami percaya produk yang hebat lahir dari masalah nyata
+            dan eksekusi yang rapi.
+          </h2>
+          <p>
+            Kami bekerja sebagai partner, bukan sekadar vendor. Setiap fitur
+            dirancang dengan tujuan jelas, dibangun dengan kode yang bersih, dan
+            diukur dampaknya bagi pengguna Anda.
+          </p>
+        </Reveal>
+        <div className="stats">
+          {[
+            ["4–8", "minggu menuju MVP"],
+            ["100%", "kode jadi milik Anda"],
+            ["1:1", "komunikasi langsung"],
+          ].map(([value, label], i) => (
+            <Reveal key={label} delay={i * 0.08}>
+              <div className="stat">
+                <b>{value}</b>
+                <span>{label}</span>
               </div>
             </Reveal>
           ))}
@@ -639,7 +692,7 @@ function Pricing() {
 function Faq() {
   const [open, setOpen] = useState<number | null>(0);
   return (
-    <section id="faq" style={{ paddingTop: 20 }}>
+    <section id="faq">
       <div className="wrap faq">
         <Reveal className="faq-head">
           <span className="eyebrow">FAQ</span>
@@ -658,17 +711,7 @@ function Faq() {
                 >
                   {f.q}
                   <span className="plus">
-                    <svg
-                      width="18"
-                      height="18"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2"
-                      strokeLinecap="round"
-                    >
-                      <path d="M12 5v14M5 12h14" />
-                    </svg>
+                    <Icon d="M12 5v14M5 12h14" size={18} />
                   </span>
                 </button>
                 <div className="faq-a">
@@ -685,16 +728,39 @@ function Faq() {
   );
 }
 
-function Cta() {
+function Contact() {
   return (
-    <section className="cta" id="kontak">
+    <section className="contact" id="kontak">
       <div className="wrap">
         <Reveal>
-          <div className="cta-box">
+          <div className="contact-box">
             <h2>Siap mengambil langkah pertama membangun produk hebat?</h2>
-            <a href="mailto:hello@rerelabs.com" className="btn btn-light">
-              Hubungi kami <Arrow />
-            </a>
+            <div className="contact-cards">
+              <a href={`mailto:${EMAIL}`} className="contact-card">
+                <span className="contact-icon">
+                  <Icon d={MAIL_PATH} size={24} />
+                </span>
+                <span>
+                  <small>Email</small>
+                  <b>{EMAIL}</b>
+                </span>
+                <Arrow />
+              </a>
+              <a
+                href={INSTAGRAM}
+                className="contact-card"
+                {...external(INSTAGRAM)}
+              >
+                <span className="contact-icon">
+                  <InstagramIcon size={24} />
+                </span>
+                <span>
+                  <small>Instagram</small>
+                  <b>@rerelabscom</b>
+                </span>
+                <Arrow />
+              </a>
+            </div>
           </div>
         </Reveal>
       </div>
@@ -708,25 +774,21 @@ function Footer() {
       <div className="wrap">
         <div className="footer-top">
           <div className="footer-brand">
-            <img src="/logo/rerelabs-badge-r-putih.svg" alt="rerelabs" />
+            <img src="/logo/rerelabs-badge-r.svg" alt="rerelabs" />
             <p>
               Studio pembuat aplikasi SaaS. Dari ide sampai produk yang siap
               tumbuh.
             </p>
-            <form className="newsletter" onSubmit={(e) => e.preventDefault()}>
-              <input type="email" placeholder="Email Anda" aria-label="Email" />
-              <button type="submit" className="btn btn-light btn-sm">
-                Berlangganan
-              </button>
-            </form>
           </div>
           {FOOTER_COLS.map((c) => (
             <div key={c.title}>
-              <h4>{c.title}</h4>
+              <h3>{c.title}</h3>
               <ul>
                 {c.links.map((l) => (
-                  <li key={l}>
-                    <a href="#top">{l}</a>
+                  <li key={l.label}>
+                    <a href={l.href} {...external(l.href)}>
+                      {l.label}
+                    </a>
                   </li>
                 ))}
               </ul>
@@ -734,11 +796,14 @@ function Footer() {
           ))}
         </div>
         <div className="footer-bottom">
-          <span>
+          <span suppressHydrationWarning>
             © {new Date().getFullYear()} rerelabs. All rights reserved.
           </span>
           <span>Syarat &amp; Ketentuan · Kebijakan Privasi</span>
         </div>
+      </div>
+      <div className="footer-mark" aria-hidden="true">
+        rerelabs
       </div>
     </footer>
   );
@@ -746,8 +811,7 @@ function Footer() {
 
 /* ---------------- App ---------------- */
 
-// Ubah ke true untuk menampilkan section yang disembunyikan.
-const SHOW_WORKS: boolean = false;
+// Ubah ke true untuk menampilkan section harga.
 const SHOW_PRICING: boolean = false;
 
 export default function App() {
@@ -758,13 +822,13 @@ export default function App() {
       <main>
         <Hero />
         <Marquee />
-        <Culture />
-        {SHOW_WORKS && <Works />}
+        <Products />
         <Services />
         <Process />
+        <Culture />
         {SHOW_PRICING && <Pricing />}
         <Faq />
-        <Cta />
+        <Contact />
       </main>
       <Footer />
     </>
